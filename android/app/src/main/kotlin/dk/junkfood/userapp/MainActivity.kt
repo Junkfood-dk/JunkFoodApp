@@ -1,4 +1,4 @@
-package com.example.userapp
+package dk.junkfood.userapp
 
 import io.flutter.embedding.android.FlutterActivity
 
