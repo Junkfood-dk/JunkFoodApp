@@ -2,10 +2,12 @@
 id: 2026-12-06-prepare-android-release-build-for-google-play
 title: "Prepare Android release build for Google Play"
 kind: chore
-status: open
-assignee: ~
+status: ongoing
+assignee: skovsen
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
+branch: issue/2026-12-06-prepare-android-release-build-for-google-play
+host: "Jakobs-MacBook-Pro"
 ---
 
 ## Summary
