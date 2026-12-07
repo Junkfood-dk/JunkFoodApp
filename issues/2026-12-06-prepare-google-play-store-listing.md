@@ -8,6 +8,21 @@ created: 2026-12-06
 updated: 2026-12-07
 branch: issue/2026-12-06-prepare-google-play-store-listing
 host: "Jakobs-MacBook-Pro"
+agent:
+  sessions:
+    - id: "4e634a02-5555-4c05-b8fa-722b4bb37b41"
+      started: "2026-12-07T17:05:03Z"
+      turns: 0
+      tool_calls: 60
+      minutes: 19.6
+      output_tokens: 22194
+      model: "claude-opus-5-5"
+      remote: "session_01XvQyV6VCisXDAaAqd3rR7H"
+  turns: 0
+  tool_calls: 60
+  minutes: 19.6
+  output_tokens: 22194
+  models: ["claude-opus-5-5"]
 ---
 
 ## Summary
