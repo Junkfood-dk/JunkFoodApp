@@ -2,10 +2,12 @@
 id: 2026-12-06-prepare-google-play-store-listing
 title: "Prepare Google Play store listing"
 kind: chore
-status: open
-assignee: ~
+status: ongoing
+assignee: skovsen
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
+branch: issue/2026-12-06-prepare-google-play-store-listing
+host: "Jakobs-MacBook-Pro"
 ---
 
 ## Summary
