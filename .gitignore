@@ -52,3 +52,6 @@ app.*.map.json
 
 # Claude
 .mcp.json
+
+# Issue worktrees (local issue system)
+.worktrees/

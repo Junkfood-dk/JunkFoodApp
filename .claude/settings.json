@@ -1,0 +1,33 @@
+{
+  "enabledPlugins": {
+    "issues@local-issues": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(issues:*)",
+      "Bash(git worktree list:*)",
+      "Bash(git fetch origin)",
+      "Bash(git rebase origin/main)",
+      "Bash(git rebase --continue)",
+      "Bash(git rebase --abort)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(herdr agent list:*)",
+      "Bash(herdr pane list:*)",
+      "Bash(herdr tab list:*)",
+      "Bash(herdr status:*)"
+    ],
+    "ask": [
+      "Bash(git *rebase *-*x*)",
+      "Bash(git *rebase *-i*)",
+      "Bash(git *--ext-diff*)",
+      "Bash(git *--output*)",
+      "Bash(git *-c *)",
+      "Bash(git *--config-env*)"
+    ],
+    "deny": [
+      "Edit(/issues/config.yaml)"
+    ]
+  }
+}

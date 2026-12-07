@@ -1,0 +1,117 @@
+# Settings for the local issue system (the `issues` plugin).
+# See "Issues and the workflow" in CLAUDE.md.
+
+main_branch: main
+remote: origin
+branch_prefix: issue/
+worktree_dir: .worktrees
+
+# Available coding agents
+agents: [claude, antigravity, { vibe: { command: vibe --agent smart-approve } }]
+
+# Paths that may be edited in the main checkout even though everything
+# else there is off limits (plans, notes). Globs relative to the repo root.
+main_checkout:
+  editable:
+    - docs/plans/**
+
+# A worktree only receives tracked files. These are gitignored but needed
+# to build, so `issues start` copies them from the main checkout. Missing
+# ones are skipped.
+bootstrap:
+  copy:
+    - .env
+    - .mcp.json
+  run:
+    - dir: .
+      command: [flutter, pub, get]
+
+# Checks an agent runs before handing an issue over for testing
+# (`issues verify`). Each runs in the worktree; the first failure stops.
+# In a batch nobody watches, these checks and a reviewer agent are all
+# that stand between an issue and the batch branch, so make them strong
+# enough to trust: for a Flutter app, add debug builds
+# ([flutter, build, apk, --debug], [flutter, build, ios, --debug,
+# --no-codesign]) next to analyze and test.
+verify:
+  run:
+    - dir: .
+      command: [flutter, analyze]
+    - dir: .
+      command: [flutter, test]
+
+# `issues run <issue>`: how to start the app from a worktree.
+# devices: `flutter` picks a phone or simulator and appends `-d <id>`;
+# `none` runs the command as written.
+run:
+  dir: .
+  command: [flutter, run]
+  platforms: [ios, android]
+  devices: flutter
+
+# A markdown file with project-specific steps the fix and finish skills
+# follow (release notes, migrations, how to test). Optional.
+# project_steps: docs/issue-workflow.md
+
+# `emails` are the git user.email values each person commits under.
+people:
+  skovsen:
+    emails: [skovsen@protonmail.com]
+
+# Open issues with these labels sort to the top, first label first.
+priority_labels: []
+
+# A batch is a small, ordered set of issues with one goal, picked for
+# unattended work (`/issues:plan`, `issues batch new`), built apart from
+# main by `/issues:conduct`, and tested and landed as one by a person.
+#   max_issues         the most issues one batch may hold; the plan skill
+#                      keeps to it and `issues batch add` refuses more.
+#   branch_prefix      `issues batch start` builds a batch on its own
+#                      branch, this prefix then the batch id; its staged
+#                      issues wait there until the batch lands.
+#   max_review_rounds  `/issues:conduct` blocks an issue, with the last
+#                      review as its question, after this many failed
+#                      reviews in a row.
+batch:
+  max_issues: 5
+  branch_prefix: batch/
+  max_review_rounds: 2
+
+# The effort the dashboard starts each skill's agent at (`claude --effort`),
+# by skill: add, fix, examine, finish, conduct. A skill left out runs at your own
+# Claude Code default; `agent_effort: {}` passes no effort at all.
+agent_effort:
+  add: medium
+
+# The agents the dashboard can start skills in, the default first; with
+# more than one, `l` switches between them. Leave it out for Claude Code
+# only. `antigravity` runs Antigravity CLI (`agy`) and `vibe` runs Mistral
+# Vibe, each with the worktree trusted for that session.
+# agents: [claude, antigravity, vibe]
+
+# In Herdr, the dashboard settles an issue's fix tab once the issue is
+# ready to test (it keeps running and comes back when an agent in it needs
+# you), and closes the issue's tabs once it has landed, sparing any whose
+# agent is still working or waiting for you. `false` leaves tabs alone.
+# herdr:
+#   tidy_tabs: true
+
+# A few written lines at the top of each session's digest
+# (issues/sessions/), on what was tried, what did not work and where the
+# person corrected the agent. When `report`, `block` or `land` saves a
+# digest, the command reads a condensed text of the session on stdin and
+# prints the story; it runs in a temporary folder, at most `timeout`
+# seconds (60 by default). Left out, no story is written.
+# session_story:
+#   command:
+#     - claude
+#     - -p
+#     - --model
+#     - haiku
+#     - >-
+#       On stdin is a condensed record of a coding agent's session:
+#       the person's messages, the agent's text and its tool calls.
+#       In three to six plain sentences, tell what the session set out
+#       to do, what was tried, what did not work, and where the person
+#       corrected the agent. No headings, no lists, no preamble.
+#   timeout: 60
