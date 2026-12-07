@@ -30,7 +30,7 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: Constants.supabaseUrl,
-    anonKey: Constants.supabaseAnonKey,
+    publishableKey: Constants.supabaseAnonKey,
     authOptions: const FlutterAuthClientOptions(
       authFlowType: AuthFlowType.pkce,
     ),

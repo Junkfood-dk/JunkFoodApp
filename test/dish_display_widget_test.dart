@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:string_cache/string_cache.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:junkfood/domain/model/dish_model.dart';
 import 'package:junkfood/l10n/app_localizations.dart';
@@ -18,6 +19,7 @@ void main() {
               _ => const Locale('en'),
             },
             localizationsDelegates: const [
+              SupabaseLocalizations.delegate,
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

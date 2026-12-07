@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:string_cache/string_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:junkfood/l10n/app_localizations.dart';
 import 'package:junkfood/ui/widgets/no_dish_widget.dart';
@@ -9,7 +10,10 @@ void main() {
     // Arrange
     await tester.pumpWidget(
       const MaterialApp(
-        localizationsDelegates: [AppLocalizations.delegate],
+        localizationsDelegates: [
+          SupabaseLocalizations.delegate,
+          AppLocalizations.delegate,
+        ],
         locale: Locale('en'),
         home: NoDishWidget(),
       ),

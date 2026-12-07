@@ -7,7 +7,7 @@ class StringCacheService {
   static StringDatabase? _database;
   
   // In-memory fallback for web platform when database fails
-  static Map<String, Map<String, String>> _memoryCache = {};
+  static final Map<String, Map<String, String>> _memoryCache = {};
   static bool _isDatabaseAvailable = true;
 
   /// Singleton instance

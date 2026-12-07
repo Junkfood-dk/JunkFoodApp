@@ -2,8 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:junkfood/data/string_fetcher_repository.dart';
 import 'package:string_cache/string_cache.dart' hide refreshLocalizationCaches;
-import 'package:string_cache/src/supabase_localizations_en.dart';
-import 'package:string_cache/src/supabase_localizations_da.dart';
 
 part 'string_controller.g.dart';
 
@@ -32,7 +30,7 @@ class StringController extends _$StringController {
 
       if (allStrings.isEmpty) {
         debugPrint(
-            'StringController: No strings fetched from Supabase, using fallback strings');
+            'StringController: No strings fetched from Supabase, using fallback strings',);
         // Still initialize the caches so the app works with fallback strings
         await _initializeLocalizationCaches();
         return true; // Return true to indicate app can continue with fallbacks
@@ -47,7 +45,7 @@ class StringController extends _$StringController {
 
         await cacheService.saveStrings(strings, language);
         debugPrint(
-            'StringController: Cached ${strings.length} strings for language: $language');
+            'StringController: Cached ${strings.length} strings for language: $language',);
       }
 
       // Initialize the language-specific caches for the localizations
@@ -114,7 +112,7 @@ class StringController extends _$StringController {
     await SupabaseLocalizationsEn.refreshCache();
     await SupabaseLocalizationsDa.refreshCache();
     debugPrint(
-        'StringController: Language-specific localization caches refreshed');
+        'StringController: Language-specific localization caches refreshed',);
   }
 
   /// Force refresh strings and restart the app's localization caches

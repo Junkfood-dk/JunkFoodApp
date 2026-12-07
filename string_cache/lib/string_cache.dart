@@ -1,6 +1,8 @@
 // Export the public API
 export 'src/supabase_localizations.dart';
 export 'src/string_cache_service.dart';
+export 'src/supabase_localizations_en.dart';
+export 'src/supabase_localizations_da.dart';
 
 // Export initialization functions
 import 'src/supabase_localizations_en.dart';

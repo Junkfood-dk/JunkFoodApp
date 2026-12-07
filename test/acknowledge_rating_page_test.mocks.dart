@@ -52,15 +52,6 @@ class MockRatingRepository extends _i1.Mock implements _i3.RatingRepository {
       ) as _i2.SupabaseClient);
 
   @override
-  set database(_i2.SupabaseClient? _database) => super.noSuchMethod(
-        Invocation.setter(
-          #database,
-          _database,
-        ),
-        returnValueForMissingStub: null,
-      );
-
-  @override
   _i4.Future<int> postNewRating(
     int? rating,
     int? dish,
