@@ -2,7 +2,7 @@
 id: 2026-12-06-prepare-android-release-build-for-google-play
 title: "Prepare Android release build for Google Play"
 kind: chore
-status: test
+status: done
 assignee: skovsen
 created: 2026-12-06
 updated: 2026-12-07
@@ -12,16 +12,16 @@ agent:
   sessions:
     - id: "4e634a02-5555-4c05-b8fa-722b4bb37b41"
       started: "2026-12-07T17:05:03Z"
-      turns: 0
-      tool_calls: 56
-      minutes: 19.3
-      output_tokens: 21128
+      turns: 1
+      tool_calls: 103
+      minutes: 65.1
+      output_tokens: 43141
       model: "claude-opus-5-5"
       remote: "session_01XvQyV6VCisXDAaAqd3rR7H"
-  turns: 0
-  tool_calls: 56
-  minutes: 19.3
-  output_tokens: 21128
+  turns: 1
+  tool_calls: 103
+  minutes: 65.1
+  output_tokens: 43141
   lines_added: 90
   lines_removed: 26
   models: ["claude-opus-5-5"]
