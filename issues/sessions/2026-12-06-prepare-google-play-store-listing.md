@@ -5,14 +5,16 @@ What the agent sessions of this issue did, saved by `issues` each time a session
 ## Session 4e634a02-5555-4c05-b8fa-722b4bb37b41
 
 - Started: 2026-12-07T17:05:03Z
-- Last written: 2026-12-07T17:33:50Z
-- Last step: Bash cd /Users/jakobskov/src/junkfood/JunkFoodApp/.worktrees/2026-12-06-prepare-google-play-store-listing && issues rep…
+- Last written: 2026-12-07T18:15:15Z
+- Last step: Bash cd /Users/jakobskov/src/junkfood/JunkFoodApp/.worktrees/2026-12-06-prepare-google-play-store-listing && git status…
 
 ### Steps so far
 
 1. Now the edits.
 2. Waiting for code generation to finish.
 3. Fallback works. Committing.
+4. Both Play Store issues are done and waiting for you to test. Each is on its own pushed `issue/…` branch; nothing is on…
+5. The release-build issue (`2026-12-06-prepare-android-release-build-for-google-play`) is landed on `main`, pushed, and m…
 
 ### Files touched
 
@@ -50,7 +52,7 @@ What the agent sessions of this issue did, saved by `issues` each time a session
 - 1 x `pkill -f "build_runner" ; git status --short; dart fix --apply string_cache 2>&1 | tail -3; dart fix --apply 2>&1 | tai…`
 - 1 x `git ls-files -d | xargs git restore -- && git status --short | grep -c "^ D"`
 - 1 x `dart run build_runner build --delete-conflicting-outputs > /private/tmp/claude-501/s/376045015769/scratchpad/br.log 2>&…`
-- (49 more)
+- (53 more)
 
 ### Questions asked
 

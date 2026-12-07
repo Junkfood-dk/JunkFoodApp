@@ -2,7 +2,7 @@
 id: 2026-12-06-prepare-google-play-store-listing
 title: "Prepare Google Play store listing"
 kind: chore
-status: test
+status: done
 assignee: skovsen
 created: 2026-12-06
 updated: 2026-12-07
@@ -12,18 +12,18 @@ agent:
   sessions:
     - id: "4e634a02-5555-4c05-b8fa-722b4bb37b41"
       started: "2026-12-07T17:05:03Z"
-      turns: 0
-      tool_calls: 101
-      minutes: 26.3
-      output_tokens: 41087
+      turns: 2
+      tool_calls: 105
+      minutes: 29.4
+      output_tokens: 43967
       model: "claude-opus-5-5"
       remote: "session_01XvQyV6VCisXDAaAqd3rR7H"
-  turns: 0
-  tool_calls: 101
-  minutes: 26.3
-  output_tokens: 41087
-  lines_added: 166
-  lines_removed: 17
+  turns: 2
+  tool_calls: 105
+  minutes: 29.4
+  output_tokens: 43967
+  lines_added: 141
+  lines_removed: 0
   models: ["claude-opus-5-5"]
 ---
 
